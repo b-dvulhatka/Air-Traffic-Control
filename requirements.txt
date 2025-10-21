@@ -1,0 +1,15 @@
+# For the API Service
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# For the Database
+sqlalchemy
+psycopg2-binary   # Postgres driver
+
+# For Messaging / Caching
+redis
+
+# For async operations (useful everywhere)
+asyncio

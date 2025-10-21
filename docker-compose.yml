@@ -1,0 +1,30 @@
+# This file provides the "backing services" (database and message broker)
+# Run `docker-compose up -d` to start them.
+version: '3.8'
+
+services:
+  # PostgreSQL Database for "cold" data (flight plans)
+  postgres_db:
+    image: postgres:15
+    container_name: atc_postgres
+    environment:
+      POSTGRES_USER: atc_user
+      POSTGRES_PASSWORD: atc_password
+      POSTGRES_DB: atc_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis for "hot" data (live positions) and Pub/Sub
+  redis_db:
+    image: redis:7
+    container_name: atc_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

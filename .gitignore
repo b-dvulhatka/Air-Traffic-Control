@@ -1,0 +1,5 @@
+/simulation_service/db_client.py
+/simulation_service/redis_client.py
+/app/__pycache__
+/app/tests
+/app/api.py
